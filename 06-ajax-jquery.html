@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exemplo jQuery - AJAX</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <button id="buscarDados">Buscar Dados</button>
+  <div id="resultado">Clique no botão para buscar dados...</div>
+
+  <script>
+    $(document).ready(function() {
+      $("#buscarDados").click(function() {
+        $.get('https://jsonplaceholder.typicode.com/posts/1')
+          .done(function(data) {
+            $("#resultado").html('<h3>' + data.title + '</h3><p>' + data.body + '</p>');
+          })
+          .fail(function() {
+            $("#resultado").html('Erro ao buscar dados');
+          });
+      });
+    });
+  </script>
+</body>
+</html>
